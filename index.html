@@ -24,7 +24,7 @@ footer{color:#667085;font-size:13px;padding:20px 0 40px}
 </head><body>
 <header><div class="wrap" style="padding:0">
 <h1>Hệ thống TaiFu — Mua, Bán, Thùng đạn</h1>
-<p>Tổng hợp từ playlist “Đầu Tư Tiền Mã Hóa”, kênh tiếng Anh CryptocurrencyMarket và trang cryptocurrency.market của Tai Zen. Trình bày đơn giản, để người chưa biết gì cũng làm theo được.</p>
+<p id="headerLive" style="font-weight:700;color:#fff">Đang tải tình hình hiện tại…</p>
 <p><span class="badge">Dữ liệu tới 6/12/2026</span></p>
 </div></header>
 <div class="wrap">
@@ -319,10 +319,13 @@ function makeChart(id, data){
 function renderStatus(data){
   const txt='LIVE • '+data.source+' • Cập nhật lúc '+vnTime(new Date())+' • BTC đóng tuần $'+data.reg.last.close.toLocaleString('en-US')+' • Vùng '+data.reg.zone+' (vị trí '+data.reg.pos.toFixed(2)+') • Đáy kênh $'+Math.round(data.reg.lower).toLocaleString('en-US')+' • Ranh xanh/xám $'+Math.round(data.reg.t1).toLocaleString('en-US')+' • Ranh xám/đỏ $'+Math.round(data.reg.t2).toLocaleString('en-US')+' • '+countdownText();
   ['liveStatusHome','liveStatus8'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent=txt; });
+  const hl=document.getElementById('headerLive');
+  if(hl){ const peak=126080, down=((peak-data.reg.last.close)/peak*100).toFixed(1), up=((data.reg.last.close-data.reg.lower)/data.reg.lower*100).toFixed(1);
+    hl.textContent='BTC $'+data.reg.last.close.toLocaleString('en-US')+' • Vùng '+data.reg.zone+' • Từ đỉnh $126.080 giảm '+down+'% • Từ đáy kênh $'+Math.round(data.reg.lower).toLocaleString('en-US')+' tăng '+up+'%'; }
 }
 async function refreshLive(){
   const res=await loadCandles();
-  if(!res){ ['liveStatusHome','liveStatus8'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent='Không lấy được giá live (Binance/Kraken bị chặn). Dữ liệu gần nhất: tuần 3/12/2026 đóng $44.938, vùng xanh, đáy kênh $39.374.'; }); return; }
+  if(!res){ ['liveStatusHome','liveStatus8'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent='Không lấy được giá live (Binance/Kraken bị chặn). Dữ liệu gần nhất: tuần 3/12/2026 đóng $44.938, vùng xanh, đáy kênh $39.374.'; }); const hl=document.getElementById('headerLive'); if(hl) hl.textContent='BTC $44.938 (tuần 3/12/2026) • Vùng xanh • Từ đỉnh $126.080 giảm 64,4% • Từ đáy kênh $39.374 tăng 14,0%'; return; }
   const reg=regression(res.rows); cached={rows:res.rows, reg, source:res.source};
   makeChart('liveChartHome', cached);
   // if tab 8 chart container is visible / has size, make it too
