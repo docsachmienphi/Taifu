@@ -151,7 +151,7 @@ footer{color:#667085;font-size:13px;padding:20px 0 40px}
 <div>BTC khoảng <b>$44.022</b></div>
 <div>Đã rớt khoảng <b>65%</b> từ đỉnh <b>$126.080</b> (6/10/2025)</div>
 <div>Trong mô phỏng kênh hồi quy log từ 7/2017, BTC đang ở <b>vùng xanh</b>, gần đáy kênh</div>
-<div>Đáy kênh khoảng <b>$39.374</b></div>
+<div>Đáy kênh (đường xanh lá dưới cùng) khoảng <b>$39.374</b> — giá này hiện trên trục giá bên phải chart, là đường tính toán, không phải giá từng giao dịch</div>
 <div>Vạch xanh / xám khoảng <b>$84.829</b></div>
 <div>Vạch xám / đỏ khoảng <b>$182.759</b></div>
 </div>
@@ -409,12 +409,12 @@ function makeChart(id, data){
   const LC=window.LightweightCharts;
   const chart=LC.createChart(el,{width:el.clientWidth,height:420,layout:{background:{type:'solid',color:'#ffffff'},textColor:'#333'},grid:{vertLines:{color:'#eee'},horzLines:{color:'#eee'}},rightPriceScale:{mode:LC.PriceScaleMode.Logarithmic},timeScale:{timeVisible:false}});
   const quiet={priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};
-  const line=(color,width,dashed)=>chart.addSeries(LC.LineSeries,Object.assign({},quiet,{color,lineWidth:width,lineStyle:dashed?LC.LineStyle.Dashed:LC.LineStyle.Solid}));
-  line('#b42318',2).setData(data.reg.lines.upper);
+  const line=(color,width,dashed,show)=>chart.addSeries(LC.LineSeries,Object.assign({},quiet,{color,lineWidth:width,lineStyle:dashed?LC.LineStyle.Dashed:LC.LineStyle.Solid,priceLineVisible:!!show,lastValueVisible:!!show}));
+  line('#b42318',2,false,true).setData(data.reg.lines.upper);
   line('#b54708',1,true).setData(data.reg.lines.t2);
   line('#1565c0',1,true).setData(data.reg.lines.mid);
   line('#667085',1,true).setData(data.reg.lines.t1);
-  line('#1e7a4c',2).setData(data.reg.lines.lower);
+  line('#1e7a4c',2,false,true).setData(data.reg.lines.lower);
   const candles=chart.addSeries(LC.CandlestickSeries,{upColor:'#ffffff',downColor:'#000000',borderUpColor:'#000000',borderDownColor:'#000000',wickUpColor:'#000000',wickDownColor:'#000000'});
   candles.setData(data.rows);
   chart.timeScale().fitContent();
