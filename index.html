@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hệ thống TaiFu — Mua, Bán, Thùng đạn</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f7f9;color:#1a1d21;line-height:1.6}
+header{background:#0f2a1d;color:#fff;padding:28px 18px}header h1{margin:0 0 8px;font-size:26px;line-height:1.3}header p{margin:4px 0;color:#cde6d6;max-width:820px}
+.wrap{max-width:920px;margin:0 auto;padding:16px}
+.badge{display:inline-block;background:#1e7a4c;color:#fff;padding:4px 10px;border-radius:999px;font-size:13px;margin:2px 4px 2px 0}
+.badge.red{background:#b42318}.badge.grey{background:#667085}.badge.warn{background:#b54708}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0;padding:12px 16px;position:sticky;top:0;z-index:10;background:#f6f7f9;border-bottom:1px solid #e4e7ec}.tabs button{border:1px solid #d0d5dd;background:#fff;padding:10px 14px;border-radius:999px;font-size:15px;cursor:pointer}
+.tabs button.on{background:#0f2a1d;color:#fff;border-color:#0f2a1d}
+.card{background:#fff;border:1px solid #e4e7ec;border-radius:16px;padding:20px;margin:14px 0}
+.card h2{margin-top:0;font-size:21px}.card h3{margin:22px 0 8px;font-size:17px}
+.zone{padding:14px;border-radius:12px;margin:10px 0}.green{background:#e6f4ea;border:1px solid #a6d8b5}.grey{background:#f2f4f7;border:1px solid #d0d5dd}.red{background:#fdecea;border:1px solid #f5b5ae}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #eaecf0;padding:8px 6px;text-align:left}th{background:#f9fafb}
+.num{text-align:right}.small{font-size:13px;color:#475467}.big{font-size:26px;font-weight:800}
+.step{background:#f0f7f2;border-left:5px solid #1e7a4c;padding:12px 14px;margin:10px 0;border-radius:8px}
+.warn{background:#fff7e6;border:1px solid #f2c94c;padding:14px;border-radius:12px}
+.miss{background:#fdf0f0;border:1px solid #f5b5ae;padding:14px;border-radius:12px}
+footer{color:#667085;font-size:13px;padding:20px 0 40px}
+@media(max-width:600px){header h1{font-size:22px}.card{padding:16px}table{font-size:13px}}
+</style>
+<script src="https://unpkg.com/lightweight-charts@5.0.8/dist/lightweight-charts.standalone.production.js"></script>
+</head><body>
+<header><div class="wrap" style="padding:0">
+<h1>Hệ thống TaiFu — Mua, Bán, Thùng đạn</h1>
+<p>Tổng hợp từ playlist “Đầu Tư Tiền Mã Hóa”, kênh tiếng Anh CryptocurrencyMarket và trang cryptocurrency.market của Tai Zen. Trình bày đơn giản, để người chưa biết gì cũng làm theo được.</p>
+<p><span class="badge">Dữ liệu tới 6/12/2026</span></p>
+</div></header>
+<div class="wrap">
+
+
+<div class="tabs" id="tabs">
+<button onclick="show(0)" class="on">1. Làm theo từng bước</button>
+<button onclick="show(1)">2. Hệ thống TaiFu</button>
+<button onclick="show(2)">3. Chiến lược Mua</button>
+<button onclick="show(3)">4. Chiến lược Bán</button>
+<button onclick="show(4)">5. Thùng đạn</button>
+<button onclick="show(5)">6. Mô phỏng $1.000</button>
+<button onclick="show(6)">7. Cảnh báo &amp; Còn thiếu</button>
+<button onclick="show(7)">8. Chart 3 vùng</button>
+</div>
+
+<section class="card" data-tab="1. Làm theo từng bước">
+<h2>1. Làm theo từng bước — người chưa biết gì</h2>
+<p>Đây là tab quan trọng nhất. Cô chỉ cần làm đúng 7 bước này, theo thứ tự.</p>
+<div id="liveStatusHome" style="font-weight:700;margin:8px 0">Đang tải chart live…</div>
+<div id="liveChartHome" style="width:100%;height:420px;border:1px solid #e4e7ec;border-radius:12px"></div>
+<p class="small" id="liveNoteHome">Chart tự cập nhật: lấy nến tuần BTC từ Binance, Kraken dự phòng, tính lại kênh 3 vùng mỗi lần mở trang, làm mới mỗi 60 giây. Nến tuần đóng thứ Hai 07:00 giờ VN.</p>
+<div class="step"><b>Bước 0 — Tiền nào được dùng?</b><br>Chỉ dùng tiền nhàn rỗi, tiền mất cũng không ảnh hưởng tới sống hàng ngày. Không vay, không đòn bẩy. Không bỏ quá 10% tổng tài sản ròng vào crypto.</div>
+<div class="step"><b>Bước 1 — Để riêng tiền sống 5–10 năm.</b><br>Tính tiền sống 1 tháng x 60 tháng (5 năm) tới x 120 tháng (10 năm). Đây là runway. Bear market có thể kéo 1–5 năm, nên phải có runway mới nằm chờ được.</div>
+<div class="step"><b>Bước 2 — Chia vốn crypto thành 80 / 20.</b><br>80% vào rổ TaiFu 30. 20% để trade cơ hội / giữ tiền mặt. Ví dụ vốn $1.000 thì $800 vào rổ, $200 để dành.</div>
+<div class="step"><b>Bước 3 — Chỉ mua khi rẻ.</b><br>Nhìn chỉ số TaiFu 30 trên chart tuần, chia kênh thành 3 phần. Chỉ mua ở 1/3 dưới, vùng xanh. Mua dần, chia 10 chunk, dip thì mua 1 chunk. Vốn nhỏ thì mua mỗi kỳ lương (DCA), không cần suy nghĩ.</div>
+<div class="step"><b>Bước 4 — Ở giữa thì không làm gì.</b><br>1/3 giữa, vùng xám: dừng mua, giữ coin, chờ.</div>
+<div class="step"><b>Bước 5 — Lên cao thì bán dần.</b><br>1/3 trên, vùng đỏ: bán dần, 1–2% mỗi tuần trong 4–5 tuần, hoặc 5 đợt mỗi đợt 5–10%, hoặc lấy ra 20–40% portfolio. Đừng bán hết 1 lần, đừng bán vì hoảng loạn.</div>
+<div class="step"><b>Bước 6 — Tiền bán được bỏ vào thùng đạn.</b><br>Không bỏ vào tiền tiêu. Thùng đạn là tiền nằm chờ, để mua lại khi thị trường crash 40–60%.</div>
+<div class="step"><b>Bước 7 — Cân bằng lại mỗi quý.</b><br>Ngày 1 đầu mỗi quý, xem lại rổ: coin nào rớt khỏi top 30 thì bán / chuyển sang phần 20%, coin nào mới vào top 30 thì mua theo tỉ lệ mới.</div>
+<p class="small">Một câu nhớ nhanh: <b>Mua ở vùng xanh, giữ ở vùng xám, bán dần ở vùng đỏ, tiền lời cất vào thùng đạn.</b></p>
+</section>
+
+<section class="card" data-tab="2. Hệ thống TaiFu">
+<h2>2. Hệ thống TaiFu là gì?</h2>
+<p>Tai Zen tạo ra TaiFu 30, giống như 1 rổ coin. So sánh cho dễ hiểu: S&amp;P 500 là rổ 500 công ty lớn nhất Mỹ, VN30 là rổ 30 công ty lớn nhất Việt Nam, TaiFu 30 là rổ 30 coin lớn nhất.</p>
+<h3>Rổ TaiFu 30 — chọn coin thế nào?</h3>
+<ul>
+<li>Xếp theo vốn hóa trung bình 90 ngày, rồi volume trung bình 90 ngày, để tránh vốn hóa bị làm giả.</li>
+<li>Loại: stablecoin (không tăng giá), coin sàn, coin riêng tư (vướng KYC/AML), coin dưới 90 ngày dữ liệu, coin không có ví cứng hỗ trợ.</li>
+<li>Lấy top 30 còn lại. Cân bằng lại ngày 1 đầu mỗi quý.</li>
+<li>Tỉ lệ theo vốn hóa, không chia đều: coin lớn chiếm nhiều, coin nhỏ chiếm ít. Chỉ số ra đời 2017, giá trị ban đầu 100. Top 30 chiếm khoảng 95% thị trường.</li>
+<li>BNB hiện vẫn bị loại, tới 1/1/2027 mới được thêm vào.</li>
+<li>Coin rớt khỏi top 30 thì chuyển sang phần 20% cơ hội, hoặc bán hẳn. Anh ấy nói: coin như nhân viên, không làm ra tiền thì cho nghỉ.</li>
+</ul>
+<h3>Chia vốn 80 / 20</h3>
+<p>80% vào rổ TaiFu 30. 20% để trade cơ hội. Đây là tỉ lệ <i>bên trong</i> danh mục crypto, khác với quy tắc không quá 10% tổng tài sản ròng vào crypto.</p>
+<h3>Kênh 3 vùng — chart tuần (xem chart thật ở tab 8)</h3>
+<div class="zone green"><b>Vùng xanh — 1/3 dưới: MUA</b><br>Mua dần, từng phần nhỏ, không mua hết 1 lần.</div>
+<div class="zone grey"><b>Vùng xám — 1/3 giữa: KHÔNG LÀM GÌ</b><br>Dừng mua, giữ coin, chờ.</div>
+<div class="zone red"><b>Vùng đỏ — 1/3 trên: BÁN DẦN</b><br>Bán dần để chốt lời theo mục tiêu sống, hoặc cân bằng lại khi 1 coin tăng nhiều lần.</div>
+<p class="small">Vẽ kênh bằng cách nối đáy / đỉnh trên chart tuần, chia 3 bằng nhau (Fib trend channel 33% và 66%). Dùng chart tuần để lọc nhiễu ngày, hợp với kiểu đầu tư dài hạn, cân bằng theo quý. Góc dài hạn từ giữa 2020 khoảng 45° trên chart vuông, làm phân tích trên chart số học, không phải chart log.</p>
+
+<h3>Chart thật — nhìn là hiểu ngay</h3>
+<p>Chart live nằm ở trang chính (Tab 1). Bấm nút dưới đây để xem ngay.</p>
+<p><button onclick="show(0)" style="padding:10px 16px;border-radius:999px;background:#0f2a1d;color:#fff;border:none;font-size:15px;cursor:pointer">Xem chart live ở trang chính</button></p>
+<p><b>Tình hình ngày 6/12/2026:</b> BTC khoảng $44.022, đã rớt khoảng 65% từ đỉnh $126.080 (6/10/2025). Trong mô phỏng kênh hồi quy log từ 7/2017, BTC đang ở vùng xanh, gần đáy kênh, đáy kênh khoảng $39.374, vạch xanh / xám khoảng $84.829, vạch xám / đỏ khoảng $182.759. Đây là mô phỏng đơn giản, không phải kênh vẽ tay của Tai Zen.</p>
+</section>
+
+<section class="card" data-tab="3. Chiến lược Mua">
+<h2>3. Chiến lược Mua</h2>
+<p class="big">Mua ở -70% tới -75%</p>
+<p>Đây là giá mua trung bình của team TaiFu, không phải 1 giá chính xác.</p>
+<table><tr><th>Mốc rớt từ đỉnh</th><th>Ý nghĩa</th></tr>
+<tr><td><b>-60%</b></td><td>Bắt đầu thoải mái mua. Team mua ở -60% tới -99%.</td></tr>
+<tr><td><b>-70% tới -75%</b></td><td>Giá mua trung bình. Mốc chính để chờ.</td></tr>
+<tr><td><b>-73%</b></td><td>Mốc tạm tính, dễ nhớ, Tai Zen nhắc. Từ đỉnh $126.080 tính ra khoảng <b>$34.000</b>.</td></tr>
+<tr><td><b>-77%</b></td><td>Mức rớt thật chu kỳ 2021–2022: $67.566 xuống $15.787.</td></tr>
+<tr><td><b>-85%</b></td><td>Bear market trung bình rớt khoảng 85%. Lịch sử: 2013–15 -81%, 2017–18 -83%, 2021–22 -77%.</td></tr>
+</table>
+<h3>Cách mua</h3>
+<ul>
+<li>Chia vốn thành <b>10 chunk</b>. Ví dụ $1 triệu chia 10 chunk, mỗi chunk $100.000. Mỗi lần thị trường dip thì mua 1 chunk.</li>
+<li>Vốn nhỏ: <b>DCA mỗi kỳ lương</b>, mỗi 2 tuần hoặc mỗi tháng trích 1 phần nhỏ mua Bitcoin, không cần suy nghĩ.</li>
+<li>Không mua hết 1 lần, không mua vì FOMO, không dùng đòn bẩy.</li>
+<li>Chỉ mua khi chỉ số ở vùng xanh. Mua khi mọi người hoảng loạn, coin đang giảm giá.</li>
+<li>Giữ coin trên 12 tháng nếu ở Mỹ, để được thuế lãi vốn dài hạn rẻ hơn (ngưỡng vợ chồng khai chung 2025: $96.000).</li>
+</ul>
+<h3>Position sizing — cỡ lệnh là stop-loss</h3>
+<p>Trong crypto, cỡ lệnh chính là stop-loss, vì hồi đó đa số sàn không có stop-loss. Mỗi vị thế 0,5–1% portfolio. Tai Zen tự dùng 1–2% vì có kinh nghiệm, không khuyên người chưa đào tạo làm theo. Kỹ năng số 1 là position sizing đúng, số 2 mới là bắt winner lớn.</p>
+<p class="small">Lưu ý: con số -70% tới -75% là từ transcript video #222 và #231. Mốc -73% chỉ xuất hiện ở kênh tiếng Việt / ghi chú của Mien, không thấy trong transcript tiếng Anh đã tra.</p>
+</section>
+
+<section class="card" data-tab="4. Chiến lược Bán">
+<h2>4. Chiến lược Bán</h2>
+<p>Chốt lời theo <b>mục tiêu sống</b>, không theo cảm xúc, không theo giá BTC là bao nhiêu. Câu hỏi không phải “BTC lên $100.000 hay $200.000?”, mà là “thị trường có cho cơ hội cải thiện chất lượng sống không?”</p>
+<h3>Bán dần ở vùng đỏ — 3 cách đã xác minh</h3>
+<ul>
+<li><b>Cách 1:</b> 1–2% mỗi tuần, trong 4–5 tuần, tổng khoảng 5–10% portfolio.</li>
+<li><b>Cách 2:</b> 5 đợt, mỗi đợt 5–10%, tổng 25–50% portfolio.</li>
+<li><b>Cách 3:</b> Lấy ra 20–40% portfolio ở vùng đỏ.</li>
+</ul>
+<p>Đây là 3 cách anh ấy nói ở các video khác nhau, không phải 1 con số duy nhất. Chọn 1 cách, làm đều, đừng đổi giữa chừng vì cảm xúc.</p>
+<h3>3 kiểu người chốt lời — video #239, 11/11/2024</h3>
+<p><b>Kiểu 1:</b> Mới vào, bull đầu tiên, vốn $5.000–$10.000 (nước phát triển) hoặc từ $1.000 (nước kém phát triển). Giữ trên 12 tháng vì thuế. Tiền chốt lời không bỏ vào tiền tiêu, mà bỏ vào thùng đạn.</p>
+<p><b>Kiểu 2:</b> Không chốt lời ở chu kỳ trước — đó là lỗi. Dù chưa đủ tiền nghỉ hưu vẫn phải chốt lời bỏ vào thùng đạn, để có đạn cho bear sau, rồi nghỉ hưu ở bull tiếp theo.</p>
+<p><b>Kiểu 3:</b> Đã chốt lời chu kỳ trước, mua lại năm 2023 theo team TaiFu. Danh mục giờ lớn hơn nhiều, đã chốt được khoản đổi đời. Ví dụ: rút $1 triệu mua condo ở Thái Lan trong lockdown Covid.</p>
+<h3>15 tín hiệu bán</h3>
+<p>Hệ thống TaiFu có 15 tín hiệu bán, chấm điểm cộng dồn để biết khi nào chốt lời. Nhưng danh sách 15 tín hiệu <b>không được đọc tên trong video</b>, nằm trong khóa Blueprint trả phí. Anh ấy nói 15 tín hiệu kém quan trọng hơn câu hỏi “cần bao nhiêu tiền để đổi đời”.</p>
+<h3>Ví dụ chốt lời của chính anh ấy</h3>
+<ul>
+<li>Không chốt lời những lần đầu, tới 2017 mới chốt lời và nghỉ hưu, khoảng 40–41 tuổi. Chốt lời tiếp năm 2022.</li>
+<li>Cần $50.000/năm x 5 năm = $250.000 mới nghỉ hưu ở Dallas.</li>
+<li>Ví dụ trong #217: portfolio $450.000, đặt stop $300.000, lấy ra $150.000 để nghỉ hưu.</li>
+<li>Sống $10.000/tháng, nghỉ hưu năm 44 tuổi.</li>
+<li>Anh ấy nói mình sai 66% lệnh, nhưng 5% lệnh thắng cuối mới cho nghỉ hưu sớm.</li>
+</ul>
+</section>
+
+<section class="card" data-tab="5. Thùng đạn">
+<h2>5. Thùng đạn — Ammo Bucket</h2>
+<p class="big">Tiền lời không phải để tiêu. Tiền lời là đạn, để chờ crash mua lại.</p>
+<div class="zone green"><b>Thùng đạn (Ammo Bucket)</b><br>Tiền chốt lời bỏ vào đây. Nằm chờ. Chỉ dùng để mua lại khi thị trường crash 40–60%. Không tiêu, không mua coin khác linh tinh.</div>
+<div class="zone grey"><b>Thùng tiêu xài (Expense Bucket)</b><br>Tiền sống hàng ngày. Người vốn nhỏ, kiểu 1, chốt lời KHÔNG bỏ vào đây.</div>
+<div class="zone red"><b>Tiền sống dài hạn (Runway)</b><br>Để riêng 5–10 năm tiền sống. Bear kéo 1–5 năm, có runway mới nằm chờ được mà không phải rút tiền đạn ra tiêu.</div>
+<h3>Chu trình thùng đạn</h3>
+<p>Bull lên, vùng đỏ: bán dần → tiền vào thùng đạn → nằm chờ → Bear xuống 40–60%, rồi 70–85%: dùng đạn mua lại, chia 10 chunk, dip thì mua 1 chunk → chờ bull sau lên, bán dần tiếp.</p>
+<h3>Thùng đạn là bao nhiêu %?</h3>
+<p><b>Không có tỉ lệ cố định.</b> Thùng đạn không phải là 20% hay 30% vốn ban đầu. Nó là nơi chứa tiền chốt lời. Chốt nhiều thì thùng đầy, chốt ít thì thùng vơi. Cái có tỉ lệ là cách bán ở vùng đỏ (xem tab Bán), không phải thùng đạn.</p>
+<p>Ví dụ minh họa, không phải số của Tai Zen: vốn $10.000 lên $30.000 ở bull, bán 20–40% ở vùng đỏ, tức $6.000–$12.000, bỏ hết số đó vào thùng đạn, chờ crash mua lại.</p>
+<p class="small">Nguồn: video #239, phút 00:32–00:33 và video #217, phút 02:50. “Tiền chốt lời không nên để yên bằng USD hay stablecoin, mà để vào thùng đạn, để mua lại coin rẻ lúc thị trường crash.”</p>
+</section>
+
+<section class="card" data-tab="6. Mô phỏng $1.000">
+<h2>6. Mô phỏng $1.000 vào rổ TaiFu 30</h2>
+<p>Ngày 6/12/2026, giá lúc lấy dữ liệu: BTC $44.022, ETH $1.380,89. Dùng vốn hóa spot từ CoinGecko làm đại diện cho vốn hóa trung bình 90 ngày của TaiFu — tỉ lệ sẽ lệch vài % so với bản chính thức.</p>
+<p><b>Chia tiền:</b> $800 vào rổ (80%), $200 để dành trade cơ hội (20%).</p>
+<table><tr><th>#</th><th>Coin</th><th class="num">Tỉ lệ</th><th class="num">Tiền vào</th></tr>
+<tr><td>1</td><td>BTC</td><td class="num">71,82%</td><td class="num">$574,54</td></tr>
+<tr><td>2</td><td>ETH</td><td class="num">13,69%</td><td class="num">$109,53</td></tr>
+<tr><td>3</td><td>XRP</td><td class="num">3,82%</td><td class="num">$30,58</td></tr>
+<tr><td>4</td><td>SOL</td><td class="num">2,84%</td><td class="num">$22,75</td></tr>
+<tr><td>5</td><td>TRX</td><td class="num">1,98%</td><td class="num">$15,85</td></tr>
+<tr><td>6</td><td>HYPE</td><td class="num">1,17%</td><td class="num">$9,38</td></tr>
+<tr><td>7</td><td>DOGE</td><td class="num">0,58%</td><td class="num">$4,62</td></tr>
+<tr><td>8</td><td>LINK</td><td class="num">0,46%</td><td class="num">$3,70</td></tr>
+<tr><td>9</td><td>ADA</td><td class="num">0,37%</td><td class="num">$2,99</td></tr>
+<tr><td>10</td><td>XLM</td><td class="num">0,33%</td><td class="num">$2,63</td></tr>
+<tr><td colspan="2">20 coin còn lại (NEAR, BCH, LTC, AVAX, SUI, UNI, TON, HBAR, SHIB, TAO, QNT, PEPE, AAVE, ENA, ALGO, JST, ONDO, SKY, MORPHO, ICP)</td><td class="num">~2,9%</td><td class="num">$0,58–$2,40 mỗi coin</td></tr>
+</table>
+<h3>Đọc bảng này thế nào?</h3>
+<ul>
+<li>BTC + ETH chiếm 85,5% rổ. 10 coin đầu chiếm hơn 97% rổ.</li>
+<li>20 coin cuối cộng lại chưa tới 3% rổ. Coin cuối bảng ICP chỉ $0,58, x100 lần cũng chỉ $58.</li>
+<li>Với vốn $1.000, chia đủ 30 coin là <b>không hợp lý</b>: phí mua và mức mua tối thiểu ($10/sàn) đã ăn hết, mà lời cũng không đáng bao nhiêu.</li>
+<li>Hệ thống này làm cho vốn lớn. Vốn $100.000 thì coin cuối được $58, vốn $1.000.000 thì được $580, lúc đó mới có ý nghĩa.</li>
+<li>Vốn nhỏ thì chỉ mua top 5–7 coin, hoặc chỉ BTC + ETH, đợi vốn lớn lên mới mua đủ 30 coin.</li>
+<li>Nếu BNB được thêm vào 1/1/2027, nó sẽ chiếm khoảng 5% rổ, các coin khác giảm tỉ lệ tương ứng.</li>
+</ul>
+<p class="small">File đầy đủ 30 coin: workspace/tai-zen-playlist/Mo-phong-1000-USD-TaiFu-30.md</p>
+</section>
+
+<section class="card" data-tab="7. Cảnh báo &amp; Còn thiếu">
+<h2>7. Cảnh báo &amp; Còn thiếu — đọc trước khi làm theo</h2>
+<div class="warn"><b>Cảnh báo lớn nhất:</b> Rổ 30 coin vẫn rớt 60–85% ở bear market. Không có gì bảo đảm crypto sẽ lập đỉnh mới. Kênh vẽ tay có thể vẽ lại khi giá phá đáy. Mô phỏng kênh hồi quy trong trang này có look-ahead, không phải backtest thật, không chứng minh hệ thống có lời. Đây là hệ thống dài hạn, không phải làm giàu nhanh, không phải tín hiệu mua bán.</div>
+<h3>Điểm yếu của hệ thống</h3>
+<ul>
+<li>“Kiếm tiền 4 chu kỳ” chưa có báo cáo kiểm toán độc lập.</li>
+<li>Cần chịu được drawdown 60–85% và có 5–10 năm tiền sống, khó với vốn nhỏ / cần tiền gấp.</li>
+<li>Rổ vẫn giữ nhiều coin yếu: 90% coin crash không bao giờ quay lại (TaiFu 99 Rule).</li>
+<li>Chỉ mua dài hạn, không có phòng thủ nếu crypto không lập đỉnh mới nữa.</li>
+<li>So với chỉ mua BTC và giữ: rổ đa dạng hơn, có thể bắt được winner lớn, nhưng cũng có thể thua BTC-only ở 1 số chu kỳ.</li>
+<li>So với Bob Loukas: Loukas đo bằng thời gian, có điểm xác nhận rõ (phá lên trên 10-DMA, phá $82.500). Tai Zen đo bằng giá / vị trí trong kênh, mua dần theo vùng, không có 1 điểm xác nhận duy nhất.</li>
+</ul>
+<h3>Còn thiếu — chưa thu thập đủ</h3>
+<div class="miss">
+<p><b>Nằm trong khóa trả phí $2.000, không có miễn phí:</b> 15 tín hiệu bán đầy đủ, VC MAN đầy đủ từng chữ, 4 Step Entry Method, TaiFu Risk Matrix, 2 market leeches / 3 investing shields, 6 Key Ingredients, bảng chẩn đoán, công thức cập nhật #214.</p>
+<p><b>Chưa lấy được transcript:</b> #209, #230 (video cân bằng rổ, quan trọng), #137, bị YouTube chặn 429 lúc tra. #214 công thức mới nhất chưa có transcript đầy đủ.</p>
+<p><b>Chưa xác minh live:</b> danh sách 30 coin chính thức hiện tại với % chính xác (nằm trong Portfolio Manager), vị trí live của chỉ số TaiFu 30 hôm nay, anh ấy nói gì mới về BTC/ETH cuối 2026 ngoài tiêu đề video.</p>
+<p><b>Gần như không có:</b> ETH riêng thì anh ấy nói rất ít, hệ thống chủ yếu là BTC và rổ chung.</p>
+</div>
+<h3>Nguồn</h3>
+<p class="small">Playlist “Đầu Tư Tiền Mã Hóa” — youtube.com/playlist?list=PLFLh04JZg3rPYgE400fEcH8Wd5QQxlE8s · Kênh tiếng Anh CryptocurrencyMarket · cryptocurrency.market (methodology, FAQ) · Video #217 (c7Kumqllgsg), #222, #231, #239 (MoNcSrGwMsU, 11/11/2024), #196, #187 · File tóm tắt: Tom-tat-Playlist-Dau-Tu-Tien-Ma-Hoa.md, English-Channel-System-Reveals.md, Video-217-Take-Profits-Transcript-Summary.md</p>
+</section>
+
+
+<section class="card" data-tab="8. Chart 3 vùng">
+<h2>8. Chart 3 vùng — nhìn là hiểu</h2>
+<p>Chart tuần BTC thật, từ 7/2017, nến đen trắng, kênh chia 3 vùng xanh / xám / đỏ. Tuần 3/12/2026: đóng $44.938, đang ở vùng xanh, gần đáy kênh $39.374.</p>
+<div id="liveStatus8" style="font-weight:700;margin:8px 0">Chart live — mở tab này là chart tự vẽ lại.</div>
+<div id="liveChart8" style="width:100%;height:420px;border:1px solid #e4e7ec;border-radius:12px"></div>
+<p class="small">Cùng 1 dữ liệu với chart ở trang chính: nến tuần BTC, kênh hồi quy log từ 7/2017, ±0,5 log10, chia 3 vùng.</p>
+<h3>Chart mô phỏng TaiFu</h3>
+<p class="small">Ảnh tĩnh cũ đã bỏ — chart live ở trên tự cập nhật.</p>
+<p class="small">Mô phỏng khung TaiFu, dùng các mốc công khai ngày 16/11/2026: chỉ số 1.426.285, vạch xanh 1.251.107, vạch đỏ 1.898.732, đỉnh kênh 2.469.572. Đây là mô phỏng, không phải dữ liệu tuần thật của TaiFu.</p>
+<p><b>Chart live:</b> trang BTC TaiFu TradingView đã làm trước đây, có LIVE, đồng hồ VN, đếm ngược nến tuần đóng thứ Hai 07:00 VN — mở trong app, mục Spaces, tên “BTC TaiFu TradingView”.</p>
+</section>
+
+<footer>Trang này tổng hợp từ nguồn công khai và transcript đã tra được tới 6/12/2026.</footer>
+</div>
+<script>
+const tabs=document.querySelectorAll('section.card');
+const bar=document.getElementById('tabs');
+function show(i){tabs.forEach((s,j)=>{s.style.display=j===i?'block':'none'; bar.children[j].classList.toggle('on',j===i);}); window.scrollTo({top:0,behavior:'smooth'});}
+show(0);
+</script>
+
+<script>
+// LIVE CHART — BTC tuần, kênh 3 vùng kiểu TaiFu (mô phỏng đơn giản)
+// Nguồn: Binance klines 1w, dự phòng Kraken OHLC 10080. Tính lại kênh mỗi lần tải, làm mới 60 giây.
+let cached = null, charts = {};
+function vnTime(d){ return new Date(d).toLocaleString('vi-VN',{timeZone:'Asia/Bangkok',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'}); }
+function nextMonday0700VN(){
+  const now=new Date();
+  // Monday 00:00 UTC = Monday 07:00 VN
+  const d=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),0,0,0));
+  let add=(8-d.getUTCDay())%7; if(add===0 && now.getUTCHours()>=0 && d<=now) add=7;
+  // simpler: find next Monday 00:00 UTC
+  const day=d.getUTCDay(); let diff=(8-day)%7; if(diff===0) diff=7;
+  const next=new Date(d.getTime()+diff*86400000);
+  return next;
+}
+function countdownText(){
+  const ms=nextMonday0700VN()-new Date(); const dd=Math.floor(ms/86400000), hh=Math.floor(ms%86400000/3600000), mm=Math.floor(ms%3600000/60000);
+  return dd+' ngày '+hh+' giờ '+mm+' phút tới nến tuần đóng (thứ Hai 07:00 VN)';
+}
+async function loadCandles(){
+  // Binance first
+  try{
+    const r=await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1w&limit=1000');
+    if(!r.ok) throw new Error('binance '+r.status);
+    const j=await r.json();
+    const rows=j.map(k=>({time:new Date(k[0]).toISOString().slice(0,10), open:+k[1], high:+k[2], low:+k[3], close:+k[4]})).filter(c=>c.time>='2017-07-01');
+    if(rows.length>50) return {rows, source:'Binance (trực tiếp)'};
+  }catch(e){}
+  try{
+    const r=await fetch('https://api.kraken.com/0/public/OHLC?pair=XXBTZUSD&interval=10080');
+    const j=await r.json(); const arr=j.result.XXBTZUSD;
+    const rows=arr.map(k=>({time:new Date(k[0]*1000).toISOString().slice(0,10), open:+k[1], high:+k[2], low:+k[3], close:+k[4]})).filter(c=>c.time>='2017-07-01');
+    if(rows.length>50) return {rows, source:'Kraken (trực tiếp)'};
+  }catch(e){}
+  return null;
+}
+function regression(rows){
+  const n=rows.length, ys=rows.map(c=>Math.log10(c.close));
+  let sx=0, sy=0, sxx=0, sxy=0;
+  for(let i=0;i<n;i++){ sx+=i; sy+=ys[i]; sxx+=i*i; sxy+=i*ys[i]; }
+  const slope=(n*sxy-sx*sy)/(n*sxx-sx*sx), inter=(sy-slope*sx)/n;
+  const HALF=0.5;
+  const lines={lower:[],t1:[],mid:[],t2:[],upper:[]};
+  rows.forEach((c,i)=>{ const m=slope*i+inter; lines.lower.push({time:c.time,value:Math.pow(10,m-HALF)}); lines.t1.push({time:c.time,value:Math.pow(10,m-HALF/3)}); lines.mid.push({time:c.time,value:Math.pow(10,m)}); lines.t2.push({time:c.time,value:Math.pow(10,m+HALF/3)}); lines.upper.push({time:c.time,value:Math.pow(10,m+HALF)}); });
+  const last=rows[rows.length-1], mLast=slope*(n-1)+inter;
+  const pos=(Math.log10(last.close)-(mLast-HALF))/(2*HALF);
+  const zone=pos<1/3?'XANH — mua dần':pos<2/3?'XÁM — đứng yên':'ĐỎ — bán dần';
+  return {lines, last, pos, zone, lower:Math.pow(10,mLast-HALF), t1:Math.pow(10,mLast-HALF/3), t2:Math.pow(10,mLast+HALF/3), upper:Math.pow(10,mLast+HALF), mid:Math.pow(10,mLast)};
+}
+function makeChart(id, data){
+  const el=document.getElementById(id); if(!el || charts[id] || !window.LightweightCharts) return;
+  const LC=window.LightweightCharts;
+  const chart=LC.createChart(el,{width:el.clientWidth,height:420,layout:{background:{type:'solid',color:'#ffffff'},textColor:'#333'},grid:{vertLines:{color:'#eee'},horzLines:{color:'#eee'}},rightPriceScale:{mode:LC.PriceScaleMode.Logarithmic},timeScale:{timeVisible:false}});
+  const quiet={priceLineVisible:false,lastValueVisible:false,crosshairMarkerVisible:false};
+  const line=(color,width,dashed)=>chart.addSeries(LC.LineSeries,Object.assign({},quiet,{color,lineWidth:width,lineStyle:dashed?LC.LineStyle.Dashed:LC.LineStyle.Solid}));
+  line('#b42318',2).setData(data.reg.lines.upper);
+  line('#b54708',1,true).setData(data.reg.lines.t2);
+  line('#1565c0',1,true).setData(data.reg.lines.mid);
+  line('#667085',1,true).setData(data.reg.lines.t1);
+  line('#1e7a4c',2).setData(data.reg.lines.lower);
+  const candles=chart.addSeries(LC.CandlestickSeries,{upColor:'#ffffff',downColor:'#000000',borderUpColor:'#000000',borderDownColor:'#000000',wickUpColor:'#000000',wickDownColor:'#000000'});
+  candles.setData(data.rows);
+  chart.timeScale().fitContent();
+  charts[id]=chart;
+}
+function renderStatus(data){
+  const txt='LIVE • '+data.source+' • Cập nhật lúc '+vnTime(new Date())+' • BTC đóng tuần $'+data.reg.last.close.toLocaleString('en-US')+' • Vùng '+data.reg.zone+' (vị trí '+data.reg.pos.toFixed(2)+') • Đáy kênh $'+Math.round(data.reg.lower).toLocaleString('en-US')+' • Ranh xanh/xám $'+Math.round(data.reg.t1).toLocaleString('en-US')+' • Ranh xám/đỏ $'+Math.round(data.reg.t2).toLocaleString('en-US')+' • '+countdownText();
+  ['liveStatusHome','liveStatus8'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent=txt; });
+}
+async function refreshLive(){
+  const res=await loadCandles();
+  if(!res){ ['liveStatusHome','liveStatus8'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent='Không lấy được giá live (Binance/Kraken bị chặn). Dữ liệu gần nhất: tuần 3/12/2026 đóng $44.938, vùng xanh, đáy kênh $39.374.'; }); return; }
+  const reg=regression(res.rows); cached={rows:res.rows, reg, source:res.source};
+  makeChart('liveChartHome', cached);
+  // if tab 8 chart container is visible / has size, make it too
+  const el8=document.getElementById('liveChart8'); if(el8 && el8.clientWidth>0) makeChart('liveChart8', cached);
+  renderStatus(cached);
+}
+// init tab 8 chart when user opens tab 8
+const _show=show;
+show=function(i){ _show(i); if(i===7 && cached) makeChart('liveChart8', cached); if(i===7 && !cached) refreshLive(); };
+refreshLive();
+setInterval(refreshLive, 60000);
+setInterval(()=>{ if(cached) renderStatus(cached); }, 30000);
+</script>
+
+</body></html>
