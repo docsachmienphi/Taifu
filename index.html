@@ -70,7 +70,7 @@ footer{color:#667085;font-size:13px;padding:20px 0 40px}
 <div class="stat"><span>BTC — đóng tuần</span><b id="stPrice">…</b></div>
 <div class="stat"><span>Vùng hiện tại</span><b id="stZone">…</b></div>
 <div class="stat"><span>Từ đỉnh $126.080</span><b id="stDown">…</b></div>
-<div class="stat"><span>Từ đáy kênh</span><b id="stUp">…</b></div>
+<div class="stat"><span>Từ đáy chu kỳ trước $15.500</span><b id="stUp">…</b></div>
 </div>
 <p><span class="badge">Dữ liệu tới 6/12/2026</span></p>
 </div></header>
@@ -150,7 +150,7 @@ footer{color:#667085;font-size:13px;padding:20px 0 40px}
 <div class="kv">
 <div>BTC khoảng <b>$44.022</b></div>
 <div>Đã rớt khoảng <b>65%</b> từ đỉnh <b>$126.080</b> (6/10/2025)</div>
-<div>Trong mô phỏng kênh hồi quy log từ 7/2017, BTC đang ở <b>vùng xanh</b>, gần đáy kênh</div>
+<div>Trong mô phỏng kênh hồi quy log từ 7/2017, BTC đang ở <b>vùng xanh</b>, gần đáy kênh (đường tính toán, đổi theo tuần — không phải giá từng giao dịch)</div>
 <div>Đáy kênh (đường xanh lá dưới cùng) khoảng <b>$39.374</b> — giá này hiện trên trục giá bên phải chart, là đường tính toán, không phải giá từng giao dịch</div>
 <div>Vạch xanh / xám khoảng <b>$84.829</b></div>
 <div>Vạch xám / đỏ khoảng <b>$182.759</b></div>
@@ -328,7 +328,7 @@ footer{color:#667085;font-size:13px;padding:20px 0 40px}
 <h2>8. Chart 3 vùng — nhìn là hiểu</h2>
 <p>Chart tuần BTC thật, từ 7/2017, nến đen trắng, kênh chia 3 vùng xanh / xám / đỏ.</p>
 <p>Chart live ở trên tự cập nhật.</p>
-<p>Con số tuần 3/12/2026 (đóng $44.938, vùng xanh, gần đáy kênh $39.374) chỉ là mốc tĩnh lúc làm trang.</p>
+<p>Con số tuần 3/12/2026 (đóng $44.938, vùng xanh, gần đáy kênh (đường tính toán) $39.374) chỉ là mốc tĩnh lúc làm trang, tuần sau tính lại sẽ khác.</p>
 <div id="liveStatus8" class="statusline">Chart live — mở tab này là chart tự vẽ lại.</div>
 <div id="liveChart8" style="width:100%;height:420px;border:1px solid #e4e7ec;border-radius:12px"></div>
 <p class="small">Cùng 1 dữ liệu với chart ở trang chính: nến tuần BTC, kênh hồi quy log từ 7/2017, ±0,5 log10, chia 3 vùng.</p>
@@ -421,15 +421,15 @@ function makeChart(id, data){
   charts[id]=chart;
 }
 function renderStatus(data){
-  const txt='LIVE • '+data.source+' • Cập nhật lúc '+vnTime(new Date())+' • BTC đóng tuần $'+data.reg.last.close.toLocaleString('en-US')+' • Vùng '+data.reg.zone+' (vị trí '+data.reg.pos.toFixed(2)+') • Đáy kênh $'+Math.round(data.reg.lower).toLocaleString('en-US')+' • Ranh xanh/xám $'+Math.round(data.reg.t1).toLocaleString('en-US')+' • Ranh xám/đỏ $'+Math.round(data.reg.t2).toLocaleString('en-US')+' • '+countdownText();
+  const txt='LIVE • '+data.source+' • Cập nhật lúc '+vnTime(new Date())+' • BTC đóng tuần $'+data.reg.last.close.toLocaleString('en-US')+' • Vùng '+data.reg.zone+' (vị trí '+data.reg.pos.toFixed(2)+') • Đáy kênh (đường tính toán) $'+Math.round(data.reg.lower).toLocaleString('en-US')+' • Ranh xanh/xám $'+Math.round(data.reg.t1).toLocaleString('en-US')+' • Ranh xám/đỏ $'+Math.round(data.reg.t2).toLocaleString('en-US')+' • '+countdownText();
   ['liveStatusHome','liveStatus8'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent=txt; });
   const set=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;};
-  const peak=126080, down=((peak-data.reg.last.close)/peak*100).toFixed(1), up=((data.reg.last.close-data.reg.lower)/data.reg.lower*100).toFixed(1);
+  const peak=126080, cycleLow=15500, down=((peak-data.reg.last.close)/peak*100).toFixed(1), up=((data.reg.last.close-cycleLow)/cycleLow*100).toFixed(1);
   set('stPrice','$'+data.reg.last.close.toLocaleString('en-US')); set('stZone',data.reg.zone.split(' — ')[0]); set('stDown','-'+down+'%'); set('stUp','+'+up+'%');
 }
 async function refreshLive(){
   const res=await loadCandles();
-  if(!res){ ['liveStatusHome','liveStatus8'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent='Không lấy được giá live (Binance/Kraken bị chặn). Dữ liệu gần nhất: tuần 3/12/2026 đóng $44.938, vùng xanh, đáy kênh $39.374.'; }); const set2=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;}; set2('stPrice','$44.938'); set2('stZone','XANH'); set2('stDown','-64,4%'); set2('stUp','+14,1%'); return; }
+  if(!res){ ['liveStatusHome','liveStatus8'].forEach(id=>{ const e=document.getElementById(id); if(e) e.textContent='Không lấy được giá live (Binance/Kraken bị chặn). Dữ liệu gần nhất: tuần 3/12/2026 đóng $44.938, vùng xanh, đáy kênh (đường tính toán) $39.374.'; }); const set2=(id,v)=>{const e=document.getElementById(id); if(e) e.textContent=v;}; set2('stPrice','$44.938'); set2('stZone','XANH'); set2('stDown','-64,4%'); set2('stUp','+189,9%'); return; }
   const reg=regression(res.rows); cached={rows:res.rows, reg, source:res.source};
   makeChart('liveChartHome', cached);
   // if tab 8 chart container is visible / has size, make it too
